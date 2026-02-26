@@ -1,0 +1,40 @@
+<!-- 2. CURRENCY EXCHANGE VIEW (UPDATED FOR REAL-TIME FETCH) -->
+            <div id="currency-exchange-view" class="view" style="display: none;">
+                <h2 style="font-size:1.6rem; font-weight:700; margin-bottom:20px; color:var(--ac-main);">2. Currency Exchange</h2>
+                <p style="margin-bottom:16px; color:var(--tx-secondary); font-size:13px;">
+                    Enter an amount in either **USD** 또는 **KRW** (원화). The result will be calculated in real-time based on the latest exchange rates fetched on load.
+                </p>
+
+                <!-- Loading Indicator and Citation -->
+                <div id="currency-loading" style="text-align:center; font-size:15px; font-weight:600; color:var(--ac-main); margin-bottom:14px;" style="display:none;">
+                    <span class="spinner mr-2"></span> 최신 환율 정보를 가져오는 중...
+                </div>
+                <div id="currency-citation" class="mb-4 text-center">
+                    <!-- Citation links will be inserted here -->
+                </div>
+
+                <div class="card" style="max-width:36rem; margin:0 auto 2rem;">
+                    <h3 style="font-size:1rem; font-weight:600; margin-bottom:10px; color:var(--tx-primary);">입력 금액 (실시간 계산)</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- USD Input -->
+                        <div>
+                            <label for="input-USD" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">USD ($) - 미국 달러</label>
+                            <input type="text" id="input-USD" value="100" oninput="calculateCurrency('USD')"
+                                   style="text-align:center; font-size:1.1rem; font-weight:700; padding:10px;" inputmode="numeric">
+                        </div>
+                        <!-- KRW Input -->
+                        <div>
+                            <label for="input-KRW" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">KRW (₩) - 대한민국 원</label>
+                            <input type="text" id="input-KRW" value="130000" oninput="calculateCurrency('KRW')"
+                                   style="text-align:center; font-size:1.1rem; font-weight:700; padding:10px;" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="currency-results" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- Currency cards will be rendered here by JS (excluding USD and KRW) -->
+                </div>
+            </div>
+
+            <!-- 3. REBAR AREA CALCULATION VIEW -->
+            <div

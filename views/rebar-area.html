@@ -1,0 +1,50 @@
+<!-- 3. REBAR AREA CALCULATION VIEW -->
+            <div id="rebar-area-view" class="view" style="display: none;">
+                <h2 style="font-size:1.6rem; font-weight:700; margin-bottom:20px; color:var(--ac-main);">3. Rebar Area Calculation</h2>
+                <p style="margin-bottom:16px; color:var(--tx-secondary); font-size:13px;">This tool calculates the required rebar spacing from a given steel area (As), or calculates the steel area from the bar size and spacing. All units are metric (mm, mm<sup>2</sup>).</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Sub-section 1: Area to Spacing -->
+                    <div class="card">
+                        <h3 style="font-size:1.05rem; font-weight:600; margin-bottom:14px; color:var(--tx-primary);">Area (As, mm<sup>2</sup>/m) → Spacing</h3>
+                        <div class="form-group mb-4">
+                            <label for="areaInput" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Steel Area (As, mm<sup>2</sup>/m)</label>
+                            <!-- [수정]: type="number"를 type="text"로 변경하여 연속 입력 시의 브라우저 간섭을 제거했습니다. -->
+                            <input type="text" id="areaInput" value="1000" oninput="calculateRebarSpacing()"
+                                    inputmode="numeric">
+                        </div>
+                        
+                        <div class="inset-box" style="margin-top:16px;">
+                            <h4 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">Required Spacing (S)</h4>
+                            <div id="rebarAreaResults" class="space-y-2 text-sm">
+                                <!-- Results will be here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-section 2: Spacing to Area -->
+                    <div class="card">
+                        <h3 style="font-size:1.05rem; font-weight:600; margin-bottom:14px; color:var(--tx-primary);">Spacing + Diameter → Area (As)</h3>
+                        <div class="form-group mb-4">
+                            <label for="barDiameterSelect" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Bar Diameter (D)</label>
+                            <select id="barDiameterSelect" onchange="calculateRebarArea()" >
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label for="spacingInput" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Spacing (S, mm)</label>
+                            <!-- [수정]: type="number"를 type="text"로 변경하여 연속 입력 시의 브라우저 간섭을 제거했습니다. -->
+                            <input type="text" id="spacingInput" value="200" oninput="calculateRebarArea()"
+                                    inputmode="numeric">
+                        </div>
+
+                        <div class="inset-box" style="margin-top:16px;">
+                            <h4 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">Calculated Steel Area (As, mm<sup>2</sup>/m)</h4>
+                            <p style="font-size:1.15rem; color:var(--tx-primary);"><span id="calculatedArea">0.00</span>&thinsp;mm<sup>2</sup>/m</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- START NEW 4. MIN. REINFORCEMENT VIEWS -->
+            <div

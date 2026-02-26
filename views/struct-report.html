@@ -1,0 +1,100 @@
+<!-- 8. STRUCTURAL CALCULATION REPORT VIEW -->
+            <div id="struct-report-view" class="view" style="display: none;">
+                <h2 class="text-3xl font-bold mb-2 text-cyan-400">8. Structural Calculation Report</h2>
+                <p class="text-gray-400 mb-6 italic">Slab & Foundation Minimum Reinforcement Check — Standard: KDS 14 20 50</p>
+                
+                <!-- Input Panel -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 bg-gray-800 p-6 rounded-lg border border-gray-700 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 mb-2 uppercase">Thickness (h, mm)</label>
+                        <input type="number" id="sr-h" value="300" class="w-full p-3 rounded border text-center text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 mb-2 uppercase">Strength (fy, MPa)</label>
+                        <input type="number" id="sr-fy" value="400" class="w-full p-3 rounded border text-center text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 mb-2 uppercase">Area (m²)</label>
+                        <input type="number" id="sr-area" value="100" class="w-full p-3 rounded border text-center text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 mb-2 uppercase">Rebar ($/ton)</label>
+                        <input type="number" id="sr-prebar" value="950" class="w-full p-3 rounded border text-center text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 mb-2 uppercase">Conc. ($/m³)</label>
+                        <input type="number" id="sr-pconc" value="90" class="w-full p-3 rounded border text-center text-lg">
+                    </div>
+                </div>
+                <button onclick="runStructReport()" class="w-full py-3 bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-lg mb-8 transition">Run Structural Analysis</button>
+
+                <div id="sr-results" style="display:none;">
+                    <div class="grid lg:grid-cols-[1.4fr_1fr] gap-8">
+                        <!-- Left Column: Calculations -->
+                        <div>
+                            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 mb-6">
+                                <h3 class="text-lg font-bold text-cyan-400 border-l-4 border-cyan-400 pl-3 mb-6">1. Design Assumptions & Criteria</h3>
+                                <div class="bg-gray-900 p-4 rounded mb-4">
+                                    <span class="float-right text-xs text-cyan-400 bg-gray-800 px-2 py-1 rounded-full">KDS 14 20 50 : 4.6.2</span>
+                                    <p class="text-xs text-gray-400 mb-2">1.1 Minimum Reinforcement Ratio (ρ_min):</p>
+                                    <div id="sr-rho-logic" class="text-gray-200 font-mono text-sm"></div>
+                                </div>
+                                <div class="bg-gray-900 p-4 rounded mb-4">
+                                    <span class="float-right text-xs text-cyan-400 bg-gray-800 px-2 py-1 rounded-full">As = ρ·b·h</span>
+                                    <p class="text-xs text-gray-400 mb-2">1.2 Required Reinforcement Area (b=1000mm):</p>
+                                    <div id="sr-as-logic" class="text-gray-200 font-mono text-sm"></div>
+                                </div>
+                                <div class="bg-gray-900 p-4 rounded">
+                                    <span class="float-right text-xs text-cyan-400 bg-gray-800 px-2 py-1 rounded-full">KDS 14 20 50 : 4.4</span>
+                                    <p class="text-xs text-gray-400 mb-2">1.3 Maximum Spacing Limitation (s_max):</p>
+                                    <div id="sr-spacing-logic" class="text-gray-200 font-mono text-sm"></div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-lg font-bold text-cyan-400 border-l-4 border-cyan-400 pl-3 mb-4">2. Reinforcement Schedule</h3>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm text-center">
+                                        <thead>
+                                            <tr class="bg-gray-900">
+                                                <th class="p-3 text-gray-400 border border-gray-700">Bar Size</th>
+                                                <th class="p-3 text-gray-400 border border-gray-700">Area (mm²)</th>
+                                                <th class="p-3 text-gray-400 border border-gray-700">Single Layer (S)</th>
+                                                <th class="p-3 text-gray-400 border border-gray-700">Double Layer (E.F)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sr-spec-table"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right Column: Visual + Summary -->
+                        <div>
+                            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 mb-6 text-center">
+                                <h3 class="text-lg font-bold text-cyan-400 border-l-4 border-cyan-400 pl-3 mb-4 text-left">3. Section Detail</h3>
+                                <canvas id="sr-canvas" width="380" height="220" class="mx-auto"></canvas>
+                                <p id="sr-diag-info" class="text-xs text-gray-400 mt-2"></p>
+                            </div>
+                            <div class="card">
+                                <h3 class="text-lg font-bold text-cyan-400 border-l-4 border-cyan-400 pl-3 mb-4">4. Quantity & Cost Summary</h3>
+                                <div class="space-y-2 text-sm text-gray-300 mb-4">
+                                    <div class="flex justify-between"><span>Concrete Volume:</span><b id="sr-v-conc" class="text-gray-100">0</b><span>m³</span></div>
+                                    <div class="flex justify-between"><span>Rebar Weight:</span><b id="sr-w-rebar" class="text-gray-100">0</b><span>ton</span></div>
+                                    <hr class="border-gray-700">
+                                    <div class="flex justify-between"><span>Concrete Cost:</span><span id="sr-c-conc" class="text-gray-100">$ 0</span></div>
+                                    <div class="flex justify-between"><span>Rebar Cost:</span><span id="sr-c-rebar" class="text-gray-100">$ 0</span></div>
+                                </div>
+                                <div class="bg-gray-900 border border-cyan-800 p-4 rounded-lg">
+                                    <p class="text-xs text-gray-400 uppercase mb-1">Total Estimated Material Cost</p>
+                                    <p style="font-size:1.8rem; font-weight:900; color:var(--val-warn);" id="sr-total-cost">$ 0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ══════════════════════════════════════════════════
+                 10. SNOW DRIFT LOAD  (ASCE 7-10 §7.7 / §7.8)
+                 ══════════════════════════════════════════════════ -->
+            <div

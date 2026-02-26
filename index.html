@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB CALCULATION</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body style="display:flex; min-height:100vh;">
+
+    <!-- ── Sidebar Navigation ── -->
+    <nav id="sidebar" class="sidebar p-0 overflow-y-auto no-scrollbar hidden lg:block">
+            <ul class="space-y-1 p-4">
+                <li>
+                    <a href="#" onclick="showView('unit-conversion')" class="menu-item active flex items-center p-3 text-base font-semibold rounded-r-md" data-view="unit-conversion">
+                        <span>⚖️</span>
+                        <span class="ml-3">1. UNIT CONVERSION</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showView('currency-exchange')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="currency-exchange">
+                        <span>💰</span>
+                        <span class="ml-3">2. CURRENCY EXCHANGE</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showView('rebar-area')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="rebar-area">
+                        <span>🏗️</span>
+                        <span class="ml-3">3. REBAR AREA</span>
+                    </a>
+                </li>
+                <!-- START NEW 4. MIN. REINFORCEMENT ACCORDION -->
+                <li>
+                    <div id="min-reinforcement-menu" class="p-0">
+                        <a href="#" onclick="toggleMinReinfMenu(event)" class="menu-item parent-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="min-reinforcement">
+                            <span>🔗</span>
+                            <span class="ml-3">4. MIN. REINFORCEMENT</span>
+                        </a>
+                        <ul id="min-reinf-sub-menu" class="min-reinf-sub-menu mt-1 space-y-1 pl-2" style="display: none;">
+                            <li>
+                                <a href="#" onclick="showMinReinfSubView('slab')" class="menu-item flex items-center p-2 text-sm font-medium rounded-r-md" data-sub-view="slab">
+                                    <span class="ml-3">SLAB & FOUNDATION</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showMinReinfSubView('beam')" class="menu-item flex items-center p-2 text-sm font-medium rounded-r-md" data-sub-view="beam">
+                                    <span class="ml-3">BEAM</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showMinReinfSubView('column')" class="menu-item flex items-center p-2 text-sm font-medium rounded-r-md" data-sub-view="column">
+                                    <span class="ml-3">COLUMN</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showMinReinfSubView('wall')" class="menu-item flex items-center p-2 text-sm font-medium rounded-r-md" data-sub-view="wall">
+                                    <span class="ml-3">WALL</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <!-- END NEW 4. MIN. REINFORCEMENT ACCORDION -->
+                <li>
+                    <a href="#" onclick="showView('steel-property')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="steel-property">
+                        <span>🔩</span>
+                        <span class="ml-3">5. STEEL PROPERTY (AISC)</span>
+                    </a>
+                </li>
+                <li style="margin-top:16px; padding-top:12px; border-top:1px solid var(--bd-subtle);">
+                    <span style="padding:0 12px; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--tx-muted);">Engineering Tools</span>
+                </li>
+                <li>
+                    <a href="#" onclick="showView('bolt-view')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="bolt-view">
+                        <span>⚡</span>
+                        <span class="ml-3">6. BOLT STRENGTH</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showView('weld-view')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="weld-view">
+                        <span>🔥</span>
+                        <span class="ml-3">7. WELDING STRENGTH</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showView('struct-report')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="struct-report">
+                        <span>📋</span>
+                        <span class="ml-3">8. STRUCTURAL REPORT</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showView('steel-w')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="steel-w">
+                        <span>🏗️</span>
+                        <span class="ml-3">9. W-SHAPE DATABASE</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showView('snow-drift')" class="menu-item flex items-center p-3 text-base font-semibold rounded-r-md transition-colors" data-view="snow-drift">
+                        <span>❄️</span>
+                        <span class="ml-3">10. SNOW DRIFT</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    <!-- ── Main Content ── -->
+    <main style="margin-left:260px; flex:1; min-height:100vh;">
+        <div id="content" style="padding:28px 32px; width:100%; overflow-x:hidden; max-width:100%;">
+
+            <!-- Views: core/app.js의 loadViews()가 여기에 동적 삽입 -->
+            <div id="views-container"></div>
+
+            <!-- Reference Section (Unit Conversion 탭 전용) -->
+            <section id="reference-section" class="mt-20 pt-10 border-t border-gray-700" style="display: none;">
+                <h2 class="text-2xl font-bold mb-6 text-gray-300">Reference: Structural Unit Conversion Factors</h2>
+                <p class="mb-4 text-sm text-gray-400">This table lists conversion factors between Inch-Pound Units and SI Units, extracted from the provided structural engineering reference document.</p>
+                <div id="reference-table-container" class="bg-gray-800 rounded-lg overflow-hidden shadow-xl border border-gray-700">
+                    <!-- Reference table will be rendered here -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ════ Core (로드 순서 중요) ════ -->
+    <script src="core/constants.js"></script>
+    <script src="core/app.js"></script>
+
+    <!-- ════ Modules ════ -->
+    <script src="modules/01_unit_conversion.js"></script>
+    <script src="modules/02_currency.js"></script>
+    <script src="modules/03_rebar_area.js"></script>
+    <script src="modules/04_min_reinforcement.js"></script>
+    <script src="modules/05_steel_property.js"></script>
+    <script src="modules/06_bolt.js"></script>
+    <script src="modules/07_weld.js"></script>
+    <script src="modules/08_struct_report.js"></script>
+    <script src="modules/09_steel_w.js"></script>
+    <script src="modules/10_snow_drift.js"></script>
+    <script src="modules/11_reference.js"></script>
+
+    <!-- 새 모듈 추가: <script src="modules/12_새이름.js"></script> -->
+
+</body>
+</html>

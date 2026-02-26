@@ -1,0 +1,146 @@
+<!-- ══════════════════════════════════════════
+                 9. W-SHAPE DATABASE (AISC v16.0)
+                 ══════════════════════════════════════════ -->
+            <div id="steel-w-view" class="view" style="display:none;">
+
+                <!-- Header -->
+                <div style="margin-bottom:22px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;">
+                    <h2 style="font-size:1.5rem; font-weight:800; color:var(--ac-main); margin:0;">9. W-Shape Section Database</h2>
+                    <span style="font-size:12px; color:var(--tx-muted); font-weight:500;">AISC Steel Construction Manual · Shapes Database v16.0 · 289 Sections</span>
+                </div>
+
+                <!-- Search / Select Bar -->
+                <div class="card" style="padding:16px; margin-bottom:18px;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end;">
+                        <div>
+                            <label style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; display:block; margin-bottom:6px;">▼ 드롭다운 선택</label>
+                            <select id="sw-select" onchange="swLoad(this.value)" style="width:100%; font-size:14px; font-weight:600; padding:8px 10px; border-color:var(--bd-accent); border-radius:6px;">
+                                <option value="">— 형강을 선택하세요 (W형강 289개) —</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; display:block; margin-bottom:6px;">🔍 직접 입력 검색</label>
+                            <input type="text" id="sw-search" placeholder="예: W44, W200, W14X132 …" oninput="swSearch(this.value)"
+                                style="width:100%; font-size:13px; padding:8px 10px; border-color:var(--bd-accent); border-radius:6px;">
+                        </div>
+                        <div id="sw-badge" style="background:var(--bg-inset); border:1px solid var(--bd-accent); border-radius:8px; padding:8px 16px; text-align:center; min-width:180px; display:none;">
+                            <div id="sw-badge-in"  style="font-size:1.2rem; font-weight:900; color:var(--ac-main); line-height:1.1;">—</div>
+                            <div id="sw-badge-mm"  style="font-size:0.85rem; font-weight:600; color:var(--tx-secondary); margin-top:2px;">—</div>
+                            <div id="sw-badge-wt"  style="font-size:11px; color:var(--tx-muted); margin-top:2px;">—</div>
+                        </div>
+                    </div>
+                    <!-- Search results dropdown -->
+                    <div id="sw-results" style="display:none; margin-top:8px; background:var(--bg-inset); border:1px solid var(--bd-accent); border-radius:6px; max-height:180px; overflow-y:auto;"></div>
+                </div>
+
+                <!-- ── Main Display (hidden until shape selected) ── -->
+                <div id="sw-main" style="display:none;">
+
+                    <!-- Row 1: Diagram + Dimensions -->
+                    <div style="display:grid; grid-template-columns:360px 1fr; gap:16px; margin-bottom:16px; align-items:start;">
+
+                        <!-- Cross-section diagram -->
+                        <div class="card card-ks" style="padding:14px; text-align:center;">
+                            <div style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; margin-bottom:10px; text-align:left;">✏️ 단면도 (Cross Section)</div>
+                            <canvas id="sw-canvas" width="330" height="300" style="width:100%; border-radius:6px;"></canvas>
+                            <div style="font-size:10px; color:var(--tx-muted); margin-top:6px;">※ 실제 비례로 자동 생성</div>
+                        </div>
+
+                        <!-- Dimensions table -->
+                        <div class="card" style="padding:0; overflow:hidden;">
+                            <div style="padding:10px 16px; background:var(--bg-inset); border-bottom:1px solid var(--bd-subtle);">
+                                <span style="font-size:12px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em;">📐 주요 치수 (Key Dimensions)</span>
+                            </div>
+                            <table id="sw-dim-table" style="width:100%; border-collapse:collapse; font-size:13px;">
+                                <thead>
+                                    <tr style="background:var(--bg-inset);">
+                                        <th style="padding:7px 14px; text-align:left; border-bottom:2px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px; font-weight:700;">항목 / Item</th>
+                                        <th style="padding:7px 10px; text-align:center; border-bottom:2px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px; font-weight:700;">기호</th>
+                                        <th style="padding:7px 14px; text-align:right; border-bottom:2px solid var(--bd-accent); color:var(--ac-main); font-size:11px; font-weight:700;">인치 (in)</th>
+                                        <th style="padding:7px 14px; text-align:right; border-bottom:2px solid var(--val-pos); color:var(--val-pos); font-size:11px; font-weight:700;">밀리미터 (mm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sw-dim-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Section Properties (4 cards) -->
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+
+                        <!-- Strong Axis -->
+                        <div class="card" style="padding:0; overflow:hidden;">
+                            <div style="padding:10px 16px; background:var(--bg-inset); border-bottom:1px solid var(--bd-subtle);">
+                                <span style="font-size:12px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em;">📊 강축 (Strong Axis — X-X)</span>
+                            </div>
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead><tr style="background:var(--bg-inset);">
+                                    <th style="padding:6px 12px; text-align:left; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">성질</th>
+                                    <th style="padding:6px 8px; text-align:center; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">기호</th>
+                                    <th style="padding:6px 12px; text-align:right; border-bottom:1px solid var(--bd-subtle); color:var(--ac-main); font-size:11px;">인치계</th>
+                                    <th style="padding:6px 12px; text-align:right; border-bottom:1px solid var(--bd-subtle); color:var(--val-pos); font-size:11px;">SI</th>
+                                </tr></thead>
+                                <tbody id="sw-strong-body"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- Weak Axis -->
+                        <div class="card" style="padding:0; overflow:hidden;">
+                            <div style="padding:10px 16px; background:var(--bg-inset); border-bottom:1px solid var(--bd-subtle);">
+                                <span style="font-size:12px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em;">📊 약축 (Weak Axis — Y-Y)</span>
+                            </div>
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead><tr style="background:var(--bg-inset);">
+                                    <th style="padding:6px 12px; text-align:left; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">성질</th>
+                                    <th style="padding:6px 8px; text-align:center; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">기호</th>
+                                    <th style="padding:6px 12px; text-align:right; border-bottom:1px solid var(--bd-subtle); color:var(--ac-main); font-size:11px;">인치계</th>
+                                    <th style="padding:6px 12px; text-align:right; border-bottom:1px solid var(--bd-subtle); color:var(--val-pos); font-size:11px;">SI</th>
+                                </tr></thead>
+                                <tbody id="sw-weak-body"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- Torsion + LTB -->
+                        <div class="card" style="padding:0; overflow:hidden;">
+                            <div style="padding:10px 16px; background:var(--bg-inset); border-bottom:1px solid var(--bd-subtle);">
+                                <span style="font-size:12px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em;">🌀 비틀림·횡좌굴 (Torsion / LTB)</span>
+                            </div>
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead><tr style="background:var(--bg-inset);">
+                                    <th style="padding:6px 12px; text-align:left; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">성질</th>
+                                    <th style="padding:6px 8px; text-align:center; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">기호</th>
+                                    <th style="padding:6px 12px; text-align:right; border-bottom:1px solid var(--bd-subtle); color:var(--ac-main); font-size:11px;">인치계</th>
+                                    <th style="padding:6px 12px; text-align:right; border-bottom:1px solid var(--bd-subtle); color:var(--val-pos); font-size:11px;">SI</th>
+                                </tr></thead>
+                                <tbody id="sw-tors-body"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- Slenderness -->
+                        <div class="card" style="padding:0; overflow:hidden;">
+                            <div style="padding:10px 16px; background:var(--bg-inset); border-bottom:1px solid var(--bd-subtle);">
+                                <span style="font-size:12px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em;">📐 세장비 (Slenderness Ratios)</span>
+                            </div>
+                            <table style="width:100%; border-collapse:collapse;">
+                                <thead><tr style="background:var(--bg-inset);">
+                                    <th style="padding:6px 12px; text-align:left; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">항목</th>
+                                    <th style="padding:6px 8px; text-align:center; border-bottom:1px solid var(--bd-subtle); color:var(--tx-secondary); font-size:11px;">기호</th>
+                                    <th style="padding:6px 12px; text-align:right; border-bottom:1px solid var(--bd-subtle); color:var(--tx-primary); font-size:11px;" colspan="2">값 (무차원)</th>
+                                </tr></thead>
+                                <tbody id="sw-slen-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty state -->
+                <div id="sw-empty" style="display:flex; flex-direction:column; align-items:center; padding:80px 20px; color:var(--tx-muted); text-align:center;">
+                    <div style="font-size:5rem; margin-bottom:20px; opacity:.3;">🏗️</div>
+                    <div style="font-size:1.1rem; font-weight:700; margin-bottom:8px; color:var(--tx-secondary);">위에서 W형강을 선택하거나 검색하세요</div>
+                    <div style="font-size:13px;">AISC Shapes Database v16.0 · 289개 W형강 · 인치 + SI 병기</div>
+                </div>
+            </div>
+            <!-- ── END 9. W-SHAPE DATABASE ── -->
+
+            <!-- 8. STRUCTURAL CALCULATION REPORT VIEW -->
+            <div

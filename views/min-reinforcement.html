@@ -1,0 +1,251 @@
+<!-- START NEW 4. MIN. REINFORCEMENT VIEWS -->
+            <div id="min-reinforcement-view" class="view" style="display: none;">
+                <h2 style="font-size:1.6rem; font-weight:700; margin-bottom:20px; color:var(--ac-main);">4. MIN. REINFORCEMENT (최소 철근량)</h2>
+                <div id="min-reinf-sub-content">
+                    <div id="min-reinf-intro" style="padding:24px; text-align:center; color:var(--tx-secondary);">
+                        <p class="mb-4 text-lg">
+                            왼쪽 사이드바에서 부재(SLAB, BEAM, COLUMN, WALL)를 선택하여 최소 철근량을 계산하세요.
+                        </p>
+                        <p style="font-size:12px; font-style:italic; color:var(--tx-muted);">
+                            KS(Metric) 및 ACI(Imperial) 기준을 동시에 비교하여 계산할 수 있습니다.
+                        </p>
+                    </div>
+                    <!-- SLAB & FOUNDATION VIEW -->
+                    <div id="min-reinf-slab-view" class="sub-view" style="display: none;">
+                        <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:18px; color:var(--tx-primary); padding-bottom:10px; border-bottom:1px solid var(--bd-subtle);">SLAB & FOUNDATION (수축/온도 철근)</h3>
+                        <p style="margin-bottom:16px; color:var(--tx-secondary); font-size:13px;">
+                            콘크리트 슬래브의 최소 수축/온도 철근비를 계산하고, 일반적인 철근 직경별 간격을 산정합니다. ρmin 기준은 강도에 따라 보정됩니다.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Metric Input (Left) -->
+                            <div class="card card-ks">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--ac-main); letter-spacing:.04em;">🇰🇷 KS CODE (METRIC)</h4>
+                                <div class="form-group mb-4">
+                                    <label for="slabThickness-metric" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">슬래브 두께 (h, mm)</label>
+                                    <input type="text" id="slabThickness-metric" value="200" oninput="syncInput('metric', 'slabThickness', 'slabThickness', 25.4); calculateSlabReinf()"
+                                           style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric">
+                                </div>
+                                <div class="form-group mb-4">
+                                    <label style="font-size:12px; color:var(--tx-secondary); margin-bottom:4px;">철근 항복강도 fy</label>
+                                    <div class="fy-pair">
+                                        <div class="fy-pair-col">
+                                            <label>🇰🇷 KS 선택 (MPa)</label>
+                                            <select id="slabFy-metric" class="fy-select-ks" onchange="syncFyBoth('metric','slab'); calculateSlabReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;">
+                                                <!-- Options populated by JS -->
+                                            </select>
+                                        </div>
+                                        <div class="fy-pair-col">
+                                            <label>🇺🇸 ACI 연동값 (ksi)</label>
+                                            <select id="slabFy-imperial-linked" class="fy-select-aci" onchange="syncFyBoth('imperial-linked','slab'); calculateSlabReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;">
+                                                <!-- Options populated by JS -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">필요 최소 철근량 (ρmin)</h5>
+                                    <p style="font-size:15px; color:var(--tx-primary); margin-bottom:6px;">ρmin = <span id="slabRhoMin-metric" style="font-weight:700; color:var(--val-pos);">0.0018</span></p>
+                                    <p style="font-size:15px; color:var(--tx-primary);"> As,min = <span id="slabArea-metric" style="font-weight:700; color:var(--val-pos);">0</span>&thinsp;mm<sup>2</sup>/m</p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">D-Bar 간격 (S, mm)</h5>
+                                    <div id="slabSpacing-metric" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                            <!-- Imperial Input (Right) -->
+                            <div class="card card-aci">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--tx-primary); letter-spacing:.04em;">🇺🇸 ACI CODE (IMPERIAL)</h4>
+                                <div class="form-group mb-4">
+                                    <label for="slabThickness-imperial" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Slab Thickness (h, in)</label>
+                                    <input type="text" id="slabThickness-imperial" value="7.87" oninput="syncInput('imperial', 'slabThickness', 'slabThickness', 25.4); calculateSlabReinf()"
+                                           style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric">
+                                </div>
+                                <div class="form-group mb-4">
+                                    <label style="font-size:12px; color:var(--tx-secondary); margin-bottom:4px;">Steel Yield Strength fy</label>
+                                    <div class="fy-pair">
+                                        <div class="fy-pair-col">
+                                            <label>🇺🇸 ACI 선택 (ksi)</label>
+                                            <select id="slabFy-imperial" class="fy-select-aci" onchange="syncFyBoth('imperial','slab'); calculateSlabReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;">
+                                                <!-- Options populated by JS -->
+                                            </select>
+                                        </div>
+                                        <div class="fy-pair-col">
+                                            <label>🇰🇷 KS 연동값 (MPa)</label>
+                                            <select id="slabFy-metric-linked" class="fy-select-ks" onchange="syncFyBoth('metric-linked','slab'); calculateSlabReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;">
+                                                <!-- Options populated by JS -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">Required Minimum Steel Area (ρmin)</h5>
+                                    <p style="font-size:15px; color:var(--tx-primary); margin-bottom:6px;">ρmin = <span id="slabRhoMin-imperial" style="font-weight:700; color:var(--val-pos);">0.0018</span></p>
+                                    <p style="font-size:15px; color:var(--tx-primary);"> As,min = <span id="slabArea-imperial" style="font-weight:700; color:var(--val-pos);">0</span> in<sup>2</sup>/ft</p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">Bar Spacing (#-Bar, in)</h5>
+                                    <div id="slabSpacing-imperial" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- BEAM VIEW -->
+                    <div id="min-reinf-beam-view" class="sub-view" style="display: none;">
+                        <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:18px; color:var(--tx-primary); padding-bottom:10px; border-bottom:1px solid var(--bd-subtle);">BEAM (휨 부재 최소 철근량)</h3>
+                        <p style="margin-bottom:16px; color:var(--tx-secondary); font-size:13px;">
+                            휨 부재의 최소 인장 철근량(As,min)을 계산합니다. 콘크리트 압축 강도(fck)와 부재 치수(bw, d)를 입력하세요.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Metric Input (Left) -->
+                            <div class="card card-ks">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--ac-main); letter-spacing:.04em;">🇰🇷 KS CODE (METRIC)</h4>
+                                <div class="form-group mb-4"><label for="beamFck-metric" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">콘크리트 강도 fck (MPa)</label><input type="text" id="beamFck-metric" value="24" oninput="syncFck('metric','beam')" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4">
+                                    <label style="font-size:12px; color:var(--tx-secondary); margin-bottom:4px;">철근 항복강도 fy</label>
+                                    <div class="fy-pair">
+                                        <div class="fy-pair-col">
+                                            <label>🇰🇷 KS 선택 (MPa)</label>
+                                            <select id="beamFy-metric" class="fy-select-ks" onchange="syncFyBoth('metric','beam'); calculateBeamReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                        <div class="fy-pair-col">
+                                            <label>🇺🇸 ACI 연동값 (ksi)</label>
+                                            <select id="beamFy-imperial-linked" class="fy-select-aci" onchange="syncFyBoth('imperial-linked','beam'); calculateBeamReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-4"><label for="beamBw-metric" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">보 폭 (bw, mm)</label><input type="text" id="beamBw-metric" value="400" oninput="syncInput('metric', 'beamBw', 'beamBw', 25.4); calculateBeamReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4"><label for="beamD-metric" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">유효 깊이 (d, mm)</label><input type="text" id="beamD-metric" value="600" oninput="syncInput('metric', 'beamD', 'beamD', 25.4); calculateBeamReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">필요 최소 인장 철근량</h5>
+                                    <p style="font-size:15px; color:var(--tx-primary); margin-bottom:6px;">As,min = <span id="beamAsMin-metric" style="font-weight:700; color:var(--val-pos);">0</span>&thinsp;mm<sup>2</sup></p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">D-Bar 개수</h5>
+                                    <div id="beamRebarCount-metric" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                            <!-- Imperial Input (Right) -->
+                            <div class="card card-aci">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--tx-primary); letter-spacing:.04em;">🇺🇸 ACI CODE (IMPERIAL)</h4>
+                                <div class="form-group mb-4"><label for="beamFck-imperial" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Concrete Strength f'c (psi)</label><input type="text" id="beamFck-imperial" value="3481" oninput="syncFck('imperial','beam')" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4">
+                                    <label style="font-size:12px; color:var(--tx-secondary); margin-bottom:4px;">Steel Yield Strength fy</label>
+                                    <div class="fy-pair">
+                                        <div class="fy-pair-col">
+                                            <label>🇺🇸 ACI 선택 (ksi)</label>
+                                            <select id="beamFy-imperial" class="fy-select-aci" onchange="syncFyBoth('imperial','beam'); calculateBeamReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                        <div class="fy-pair-col">
+                                            <label>🇰🇷 KS 연동값 (MPa)</label>
+                                            <select id="beamFy-metric-linked" class="fy-select-ks" onchange="syncFyBoth('metric-linked','beam'); calculateBeamReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-4"><label for="beamBw-imperial" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Beam Width (bw, in)</label><input type="text" id="beamBw-imperial" value="15.75" oninput="syncInput('imperial', 'beamBw', 'beamBw', 25.4); calculateBeamReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4"><label for="beamD-imperial" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Effective Depth (d, in)</label><input type="text" id="beamD-imperial" value="23.62" oninput="syncInput('imperial', 'beamD', 'beamD', 25.4); calculateBeamReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">Required Minimum Tensile Steel Area</h5>
+                                    <p style="font-size:15px; color:var(--tx-primary); margin-bottom:6px;">As,min = <span id="beamAsMin-imperial" style="font-weight:700; color:var(--val-pos);">0</span> in<sup>2</sup></p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">#-Bar Count</h5>
+                                    <div id="beamRebarCount-imperial" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUMN VIEW -->
+                    <div id="min-reinf-column-view" class="sub-view" style="display: none;">
+                        <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:18px; color:var(--tx-primary); padding-bottom:10px; border-bottom:1px solid var(--bd-subtle);">COLUMN (최소 주철근량)</h3>
+                        <p style="margin-bottom:16px; color:var(--tx-secondary); font-size:13px;">
+                            기둥의 단면적(Ag)에 대한 최소 주철근비(ρg = 0.01)를 적용하여 필요한 철근량을 계산합니다.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Metric Input (Left) -->
+                            <div class="card card-ks">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--ac-main); letter-spacing:.04em;">🇰🇷 KS CODE (METRIC)</h4>
+                                <div class="form-group mb-4"><label for="colWidth-metric" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">단면 폭 (B, mm)</label><input type="text" id="colWidth-metric" value="500" oninput="syncInput('metric', 'colWidth', 'colWidth', 25.4); calculateColumnReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4"><label for="colHeight-metric" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">단면 높이 (H, mm)</label><input type="text" id="colHeight-metric" value="500" oninput="syncInput('metric', 'colHeight', 'colHeight', 25.4); calculateColumnReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">필요 최소 주철근량 (ρg = 0.01)</h5>
+                                    <p style="font-size:15px; color:var(--tx-primary); margin-bottom:6px;">Ag = <span id="colArea-metric" style="font-weight:700; color:var(--val-pos);">0</span>&thinsp;mm<sup>2</sup></p>
+                                    <p style="font-size:15px; color:var(--tx-primary);">As,min = <span id="colAsMin-metric" style="font-weight:700; color:var(--val-pos);">0</span>&thinsp;mm<sup>2</sup></p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">D-Bar 개수</h5>
+                                    <div id="colRebarCount-metric" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                            <!-- Imperial Input (Right) -->
+                            <div class="card card-aci">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--tx-primary); letter-spacing:.04em;">🇺🇸 ACI CODE (IMPERIAL)</h4>
+                                <div class="form-group mb-4"><label for="colWidth-imperial" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Section Width (B, in)</label><input type="text" id="colWidth-imperial" value="19.69" oninput="syncInput('imperial', 'colWidth', 'colWidth', 25.4); calculateColumnReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4"><label for="colHeight-imperial" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Section Height (H, in)</label><input type="text" id="colHeight-imperial" value="19.69" oninput="syncInput('imperial', 'colHeight', 'colHeight', 25.4); calculateColumnReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">Required Minimum Steel Area (ρg = 0.01)</h5>
+                                    <p style="font-size:15px; color:var(--tx-primary); margin-bottom:6px;">Ag = <span id="colArea-imperial" style="font-weight:700; color:var(--val-pos);">0</span> in<sup>2</sup></p>
+                                    <p style="font-size:15px; color:var(--tx-primary);">As,min = <span id="colAsMin-imperial" style="font-weight:700; color:var(--val-pos);">0</span> in<sup>2</sup></p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">#-Bar Count</h5>
+                                    <div id="colRebarCount-imperial" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WALL VIEW -->
+                    <div id="min-reinf-wall-view" class="sub-view" style="display: none;">
+                        <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:18px; color:var(--tx-primary); padding-bottom:10px; border-bottom:1px solid var(--bd-subtle);">WALL (최소 수직/수평 철근)</h3>
+                        <p style="margin-bottom:16px; color:var(--tx-secondary); font-size:13px;">
+                            벽체의 최소 수직(ρl) 및 수평(ρt) 철근비를 강도에 따라 계산하고, 직경별 간격을 산정합니다.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Metric Input (Left) -->
+                            <div class="card card-ks">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--ac-main); letter-spacing:.04em;">🇰🇷 KS CODE (METRIC)</h4>
+                                <div class="form-group mb-4"><label for="wallThickness-metric" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">벽체 두께 (h, mm)</label><input type="text" id="wallThickness-metric" value="200" oninput="syncInput('metric', 'wallThickness', 'wallThickness', 25.4); calculateWallReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4">
+                                    <label style="font-size:12px; color:var(--tx-secondary); margin-bottom:4px;">철근 항복강도 fy</label>
+                                    <div class="fy-pair">
+                                        <div class="fy-pair-col">
+                                            <label>🇰🇷 KS 선택 (MPa)</label>
+                                            <select id="wallFy-metric" class="fy-select-ks" onchange="syncFyBoth('metric','wall'); calculateWallReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                        <div class="fy-pair-col">
+                                            <label>🇺🇸 ACI 연동값 (ksi)</label>
+                                            <select id="wallFy-imperial-linked" class="fy-select-aci" onchange="syncFyBoth('imperial-linked','wall'); calculateWallReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">필요 최소 철근량</h5>
+                                    <p style="font-size:13px; color:var(--tx-primary); margin-bottom:4px;">수직 (ρl): As = <span id="wallAsL-metric" style="font-weight:700; color:var(--val-pos);">0</span>&thinsp;mm<sup>2</sup>/m</p>
+                                    <p style="font-size:13px; color:var(--tx-primary); margin-bottom:6px;">수평 (ρt): As = <span id="wallAsT-metric" style="font-weight:700; color:var(--val-pos);">0</span>&thinsp;mm<sup>2</sup>/m</p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">D-Bar 간격 (S, mm)</h5>
+                                    <div id="wallSpacing-metric" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                            <!-- Imperial Input (Right) -->
+                            <div class="card card-aci">
+                                <h4 style="font-size:14px; font-weight:700; margin-bottom:14px; color:var(--tx-primary); letter-spacing:.04em;">🇺🇸 ACI CODE (IMPERIAL)</h4>
+                                <div class="form-group mb-4"><label for="wallThickness-imperial" style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--tx-secondary);">Wall Thickness (h, in)</label><input type="text" id="wallThickness-imperial" value="7.87" oninput="syncInput('imperial', 'wallThickness', 'wallThickness', 25.4); calculateWallReinf()" style="text-align:center; font-size:15px; font-weight:600;" inputmode="numeric"></div>
+                                <div class="form-group mb-4">
+                                    <label style="font-size:12px; color:var(--tx-secondary); margin-bottom:4px;">Steel Yield Strength fy</label>
+                                    <div class="fy-pair">
+                                        <div class="fy-pair-col">
+                                            <label>🇺🇸 ACI 선택 (ksi)</label>
+                                            <select id="wallFy-imperial" class="fy-select-aci" onchange="syncFyBoth('imperial','wall'); calculateWallReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                        <div class="fy-pair-col">
+                                            <label>🇰🇷 KS 연동값 (MPa)</label>
+                                            <select id="wallFy-metric-linked" class="fy-select-ks" onchange="syncFyBoth('metric-linked','wall'); calculateWallReinf()" style="font-size:13px; padding:6px 8px; border-radius:6px;"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="inset-box" style="margin-top:16px;">
+                                    <h5 style="font-size:12px; font-weight:700; color:var(--ac-main); margin-bottom:8px; letter-spacing:.04em; text-transform:uppercase;">Required Minimum Steel Area</h5>
+                                    <p style="font-size:13px; color:var(--tx-primary); margin-bottom:4px;">Vertical (ρl): As = <span id="wallAsL-imperial" style="font-weight:700; color:var(--val-pos);">0</span> in<sup>2</sup>/ft</p>
+                                    <p style="font-size:13px; color:var(--tx-primary); margin-bottom:6px;">Horizontal (ρt): As = <span id="wallAsT-imperial" style="font-weight:700; color:var(--val-pos);">0</span> in<sup>2</sup>/ft</p>
+                                    <h5 style="font-size:11px; font-weight:600; color:var(--tx-secondary); margin-top:12px; margin-bottom:6px; padding-top:10px; border-top:1px solid var(--bd-subtle);">#-Bar Spacing (S, in)</h5>
+                                    <div id="wallSpacing-imperial" class="grid grid-cols-2 gap-2 text-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END NEW 4. MIN. REINFORCEMENT VIEWS -->
+
+            <!-- 5. STEEL PROPERTY VIEW -->
+            <div

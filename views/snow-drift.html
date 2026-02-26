@@ -1,0 +1,190 @@
+<!-- ══════════════════════════════════════════════════
+                 10. SNOW DRIFT LOAD  (ASCE 7-10 §7.7 / §7.8)
+                 ══════════════════════════════════════════════════ -->
+            <div id="snow-drift-view" class="view" style="display:none;">
+
+                <!-- Header -->
+                <div style="margin-bottom:22px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;">
+                    <h2 style="font-size:1.5rem; font-weight:800; color:var(--ac-main); margin:0;">10. Snow Drift Load</h2>
+                    <span style="font-size:12px; color:var(--tx-muted); font-weight:500;">ASCE 7-10 §7.7 &amp; §7.8 · Leeward &amp; Windward Drift</span>
+                </div>
+
+                <!-- ─── Two-column layout: Inputs left, Diagram + Results right ─── -->
+                <div style="display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:start;">
+
+                    <!-- ── LEFT: Inputs ── -->
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+
+                        <!-- Ground Snow Load -->
+                        <div class="card card-ks" style="padding:16px;">
+                            <div style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; margin-bottom:12px; border-bottom:1px solid var(--bd-subtle); padding-bottom:6px;">
+                                ☁️ 적설 하중 (Snow Loads)
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                                <div>
+                                    <label style="font-size:11px; color:var(--tx-secondary); font-weight:600; display:block; margin-bottom:4px;">
+                                        지면 적설하중 p<sub>g</sub> (Ground Snow Load)
+                                    </label>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <input type="number" id="sd-pg" value="30" min="0" step="1" oninput="sdCalc()"
+                                            style="width:100%; font-size:14px; font-weight:700; padding:7px 10px; border-color:var(--bd-accent); border-radius:6px;">
+                                        <span style="font-size:12px; color:var(--tx-muted); white-space:nowrap;">psf</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:var(--tx-secondary); font-weight:600; display:block; margin-bottom:4px;">
+                                        지붕 설계 적설하중 p<sub>s</sub> (Roof Design Snow Load)
+                                    </label>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <input type="number" id="sd-ps" value="21" min="0" step="0.5" oninput="sdCalc()"
+                                            style="width:100%; font-size:14px; font-weight:700; padding:7px 10px; border-color:var(--bd-accent); border-radius:6px;">
+                                        <span style="font-size:12px; color:var(--tx-muted); white-space:nowrap;">psf</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Geometry -->
+                        <div class="card card-aci" style="padding:16px;">
+                            <div style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; margin-bottom:12px; border-bottom:1px solid var(--bd-subtle); padding-bottom:6px;">
+                                📐 지붕 형상 (Roof Geometry)
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:10px;">
+                                <div>
+                                    <label style="font-size:11px; color:var(--tx-secondary); font-weight:600; display:block; margin-bottom:4px;">
+                                        상부 지붕 길이 l<sub>u</sub> (Upper Roof Length)
+                                    </label>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <input type="number" id="sd-lu" value="37" min="1" step="1" oninput="sdCalc()"
+                                            style="width:100%; font-size:14px; font-weight:700; padding:7px 10px; border-color:var(--bd-muted); border-radius:6px;">
+                                        <span style="font-size:12px; color:var(--tx-muted); white-space:nowrap;">ft</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:var(--tx-secondary); font-weight:600; display:block; margin-bottom:4px;">
+                                        하부 지붕 길이 l<sub>l</sub> (Lower Roof Length)
+                                    </label>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <input type="number" id="sd-ll" value="25" min="1" step="1" oninput="sdCalc()"
+                                            style="width:100%; font-size:14px; font-weight:700; padding:7px 10px; border-color:var(--bd-muted); border-radius:6px;">
+                                        <span style="font-size:12px; color:var(--tx-muted); white-space:nowrap;">ft</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:var(--tx-secondary); font-weight:600; display:block; margin-bottom:4px;">
+                                        지붕 높이 차 h<sub>r</sub> (Height Difference Between Roofs)
+                                    </label>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <input type="number" id="sd-hr" value="15" min="0.1" step="0.5" oninput="sdCalc()"
+                                            style="width:100%; font-size:14px; font-weight:700; padding:7px 10px; border-color:var(--bd-muted); border-radius:6px;">
+                                        <span style="font-size:12px; color:var(--tx-muted); white-space:nowrap;">ft</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ASCE 7-10 Formula Reference Card -->
+                        <div class="card" style="padding:14px; font-size:11px; color:var(--tx-secondary); line-height:1.7;">
+                            <div style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; margin-bottom:8px;">📖 ASCE 7-10 공식</div>
+                            <div style="background:var(--bg-inset); border-radius:6px; padding:10px 12px; font-family:monospace; font-size:11px; line-height:2;">
+                                γ = 0.13·p<sub>g</sub> + 14 ≤ 30 pcf<br>
+                                h<sub>b</sub> = p<sub>s</sub> / γ<br>
+                                h<sub>c</sub> = h<sub>r</sub> − h<sub>b</sub><br>
+                                <span style="color:var(--ac-main);">Leeward:</span> h<sub>d</sub> = 0.43·l<sub>u</sub><sup>1/3</sup>·(p<sub>g</sub>+10)<sup>1/4</sup> − 1.5<br>
+                                <span style="color:var(--val-pos);">Windward:</span> h<sub>d</sub> = ¾·[0.43·l<sub>l</sub><sup>1/3</sup>·(p<sub>g</sub>+10)<sup>1/4</sup> − 1.5]<br>
+                                w = 4·h<sub>d</sub>  (if h<sub>d</sub> ≤ h<sub>c</sub>)<br>
+                                w = 4·h<sub>d</sub>²/h<sub>c</sub>  (if h<sub>d</sub> &gt; h<sub>c</sub>)<br>
+                                w<sub>max</sub> = 8·h<sub>c</sub><br>
+                                p<sub>d</sub> = h<sub>d</sub> · γ<br>
+                                p<sub>max</sub> = p<sub>d</sub> + p<sub>s</sub>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── RIGHT: Diagram + Results ── -->
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+
+                        <!-- Drift Applicability check + Intermediate values -->
+                        <div id="sd-check-box" class="card" style="padding:0; overflow:hidden; display:none;">
+                            <div style="padding:10px 16px; background:var(--bg-inset); border-bottom:1px solid var(--bd-subtle); display:flex; align-items:center; gap:10px;">
+                                <span id="sd-check-icon" style="font-size:1.2rem;">✅</span>
+                                <span id="sd-check-msg" style="font-size:12px; font-weight:700; color:var(--tx-primary);">Snow drift is applicable (h_c/h_b ≥ 0.2)</span>
+                            </div>
+                            <!-- Intermediate values table -->
+                            <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                                <tbody id="sd-intermediate-tbody"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- Main Results -->
+                        <div id="sd-results-box" class="card" style="padding:0; overflow:hidden; display:none;">
+                            <div style="padding:10px 16px; background:var(--bg-inset); border-bottom:1px solid var(--bd-subtle);">
+                                <span style="font-size:12px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em;">🎯 계산 결과 (Design Results)</span>
+                            </div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+                                <!-- Leeward -->
+                                <div style="padding:16px; border-right:1px solid var(--bd-subtle);">
+                                    <div style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">→ Leeward Drift</div>
+                                    <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                                        <tbody id="sd-leeward-tbody"></tbody>
+                                    </table>
+                                </div>
+                                <!-- Windward -->
+                                <div style="padding:16px;">
+                                    <div style="font-size:11px; font-weight:700; color:var(--val-pos); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;">← Windward Drift</div>
+                                    <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                                        <tbody id="sd-windward-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- Governing result highlight -->
+                            <div id="sd-govern-box" style="margin:0 16px 16px; padding:12px 16px; background:var(--bg-inset); border-radius:8px; border:2px solid var(--ac-main);">
+                                <div style="font-size:11px; color:var(--tx-muted); margin-bottom:4px; text-transform:uppercase; font-weight:700; letter-spacing:.06em;">⚠️ Governing (최대값 적용)</div>
+                                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center; margin-top:8px;">
+                                    <div>
+                                        <div style="font-size:10px; color:var(--tx-muted);">h<sub>d,gov</sub></div>
+                                        <div id="sd-gov-hd" style="font-size:1.4rem; font-weight:900; color:var(--ac-main);">—</div>
+                                        <div style="font-size:10px; color:var(--tx-muted);">ft</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:10px; color:var(--tx-muted);">w (Drift Width)</div>
+                                        <div id="sd-gov-w" style="font-size:1.4rem; font-weight:900; color:var(--ac-main);">—</div>
+                                        <div style="font-size:10px; color:var(--tx-muted);">ft</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:10px; color:var(--tx-muted);">p<sub>max</sub> = p<sub>d</sub>+p<sub>s</sub></div>
+                                        <div id="sd-gov-pmax" style="font-size:1.4rem; font-weight:900; color:var(--val-pos);">—</div>
+                                        <div style="font-size:10px; color:var(--tx-muted);">psf</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Load Diagram Canvas -->
+                        <div class="card card-ks" style="padding:14px;">
+                            <div style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; margin-bottom:10px;">✏️ 하중 다이어그램 (Load Diagram)</div>
+                            <canvas id="sd-canvas" width="640" height="300" style="width:100%; border-radius:6px;"></canvas>
+                            <div style="font-size:10px; color:var(--tx-muted); margin-top:6px; text-align:center;">※ 실제 비례로 자동 생성 · Leeward(파랑) / Windward(초록)</div>
+                        </div>
+
+                        <!-- Unit Conversion helper -->
+                        <div class="card" style="padding:14px;">
+                            <div style="font-size:11px; font-weight:700; color:var(--ac-main); text-transform:uppercase; letter-spacing:.07em; margin-bottom:10px;">🔄 단위 환산 (psf ↔ kPa)</div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                                <div>
+                                    <label style="font-size:11px; color:var(--tx-secondary);">p<sub>max</sub> (psf)</label>
+                                    <input type="number" id="sd-conv-psf" placeholder="psf 입력" oninput="sdConvPsf(this.value)"
+                                        style="width:100%; font-size:13px; padding:6px 10px; border-radius:6px; margin-top:3px; border-color:var(--bd-accent);">
+                                </div>
+                                <div>
+                                    <label style="font-size:11px; color:var(--tx-secondary);">p<sub>max</sub> (kPa)</label>
+                                    <input type="number" id="sd-conv-kpa" placeholder="kPa 입력" oninput="sdConvKpa(this.value)"
+                                        style="width:100%; font-size:13px; padding:6px 10px; border-radius:6px; margin-top:3px; border-color:var(--bd-muted);">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- ── END 10. SNOW DRIFT ── -->

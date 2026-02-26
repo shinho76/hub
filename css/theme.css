@@ -1,0 +1,324 @@
+/* ══════════════════════════════════════════════
+           DESIGN SYSTEM — CSS Variables
+           Dark (default) / Light via [data-theme="light"]
+           ══════════════════════════════════════════════ */
+        :root {
+            /* Backgrounds */
+            --bg-base:     #0f1117;   /* page background */
+            --bg-surface:  #1a1d27;   /* sidebar, cards */
+            --bg-card:     #21263a;   /* card panels */
+            --bg-inset:    #161920;   /* result boxes, inner panels */
+            --bg-input:    #1e2235;   /* input fields */
+            --bg-hover:    #262c42;   /* hover state */
+            --bg-active:   #1e3a5f;   /* active/selected nav */
+            /* Borders */
+            --bd-subtle:   #2a2f45;   /* default border */
+            --bd-accent:   #1a6b8a;   /* KS (metric) card border */
+            --bd-muted:    #333a55;   /* ACI card border */
+            /* Text */
+            --tx-primary:  #e8eaf6;   /* main text */
+            --tx-secondary:#9ba3c0;   /* secondary / labels */
+            --tx-muted:    #5a637a;   /* disabled / placeholder */
+            /* Accent (Teal) */
+            --ac-main:     #26c6da;   /* accent primary */
+            --ac-dark:     #00838f;   /* accent dark */
+            --ac-glow:     rgba(38,198,218,0.18);
+            /* Semantic */
+            --val-pos:     #4ade80;   /* positive result green */
+            --val-warn:    #fbbf24;   /* warning amber */
+            /* Header */
+            --hd-bg:       #13151f;
+            --hd-text:     #e8eaf6;
+        }
+
+        [data-theme="light"] {
+            --bg-base:     #f4f6fb;
+            --bg-surface:  #ffffff;
+            --bg-card:     #ffffff;
+            --bg-inset:    #eef2f9;
+            --bg-input:    #ffffff;
+            --bg-hover:    #e8eef8;
+            --bg-active:   #dbeafe;
+            --bd-subtle:   #d1d9ee;
+            --bd-accent:   #0ea5e9;
+            --bd-muted:    #c7d2e8;
+            --tx-primary:  #1a1f36;
+            --tx-secondary:#4a5580;
+            --tx-muted:    #8893b5;
+            --ac-main:     #0284c7;
+            --ac-dark:     #0369a1;
+            --ac-glow:     rgba(2,132,199,0.12);
+            --val-pos:     #16a34a;
+            --val-warn:    #d97706;
+            --hd-bg:       #1a1f36;
+            --hd-text:     #f4f6fb;
+        }
+
+        /* ── Base ── */
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            background: var(--bg-base);
+            color: var(--tx-primary);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        /* ── Typography helpers ── */
+        .tx-primary   { color: var(--tx-primary) !important; }
+        .tx-secondary { color: var(--tx-secondary) !important; }
+        .tx-accent    { color: var(--ac-main) !important; }
+        .tx-pos       { color: var(--val-pos) !important; }
+
+        /* ── Card / Panel ── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--bd-subtle);
+            border-radius: 10px;
+            padding: 20px;
+            transition: background 0.25s, border-color 0.25s;
+        }
+        .card-ks  { border-color: var(--bd-accent); }
+        .card-aci { border-color: var(--bd-muted); }
+        .inset-box {
+            background: var(--bg-inset);
+            border: 1px solid var(--bd-accent);
+            border-radius: 8px;
+            padding: 14px;
+            transition: background 0.25s;
+        }
+
+        /* ── Inputs & Selects ── */
+        input[type="text"], input[type="number"], select {
+            background: var(--bg-input);
+            border: 1px solid var(--bd-subtle);
+            border-radius: 6px;
+            color: var(--tx-primary);
+            padding: 6px 10px;
+            width: 100%;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.25s;
+            font-size: 13px;
+        }
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            border-color: var(--ac-main);
+            box-shadow: 0 0 0 3px var(--ac-glow);
+            outline: none;
+        }
+        /* Read-only converted field */
+        input.converted {
+            background: var(--bg-inset);
+            border-color: var(--bd-muted);
+            color: var(--ac-main);
+            font-weight: 600;
+            cursor: default;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--tx-secondary);
+            margin-bottom: 4px;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            background: var(--bg-surface);
+            border-right: 1px solid var(--bd-subtle);
+            min-height: calc(100vh - 64px);
+            position: sticky;
+            top: 64px;
+            transition: background 0.25s, border-color 0.25s;
+        }
+        .menu-item {
+            border-left: 3px solid transparent;
+            border-radius: 0 6px 6px 0;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+            color: var(--tx-secondary);
+        }
+        .menu-item:hover {
+            background: var(--bg-hover);
+            color: var(--tx-primary);
+        }
+        .menu-item.active {
+            border-left-color: var(--ac-main);
+            background: var(--bg-active);
+            color: var(--ac-main);
+            font-weight: 600;
+        }
+        .menu-item.parent-active {
+            border-left-color: var(--ac-dark);
+            background: var(--bg-active);
+            color: var(--tx-primary);
+            font-weight: 600;
+        }
+        .min-reinf-sub-menu a { padding-left: 3rem; }
+
+        /* ── Section heading badge ── */
+        .section-badge {
+            display: inline-block;
+            background: var(--ac-main);
+            color: #000;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            padding: 1px 7px;
+            border-radius: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* ── Result value ── */
+        .result-val {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--val-pos);
+            letter-spacing: -.01em;
+        }
+        .result-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            padding: 3px 0;
+        }
+        .result-label {
+            font-size: 12px;
+            color: var(--tx-secondary);
+            min-width: 90px;
+        }
+
+        /* ── Tables ── */
+        .ref-table, .weld-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .ref-table th, .weld-table th {
+            background: var(--bg-inset);
+            color: var(--ac-main);
+            font-weight: 600;
+            padding: 9px 12px;
+            text-align: left;
+            border-bottom: 2px solid var(--bd-accent);
+        }
+        .ref-table td, .weld-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--bd-subtle);
+            color: var(--tx-primary);
+        }
+        .ref-table tbody tr:hover, .weld-table tbody tr:hover {
+            background: var(--bg-hover);
+        }
+        .ref-table tbody tr:last-child td,
+        .weld-table tbody tr:last-child td { border-bottom: none; }
+
+        /* ── Unit-conversion grid cells ── */
+        .uc-cell { display: flex; flex-direction: column; gap: 3px; }
+        .uc-cell label { font-size: 11px; color: var(--tx-secondary); margin-bottom: 0; }
+        .uc-cell input {
+            padding: 5px 6px;
+            font-size: 12px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .uc-cell .uc-readonly {
+            background: var(--bg-inset);
+            border: 1px solid var(--bd-subtle);
+            border-radius: 5px;
+            padding: 5px 6px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--ac-main);
+        }
+        .uc-category {
+            background: var(--bg-card);
+            border: 1px solid var(--bd-subtle);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .uc-category-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ac-main);
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--bd-subtle);
+        }
+
+        /* ── Currency cards ── */
+        .currency-card {
+            background: var(--bg-card);
+            border: 1px solid var(--bd-subtle);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            transition: background 0.25s;
+        }
+
+        /* ── Spinner ── */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner {
+            display: inline-block; width: 1.4rem; height: 1.4rem;
+            border: 3px solid var(--bd-subtle);
+            border-radius: 50%; border-top-color: var(--ac-main);
+            animation: spin 0.9s linear infinite;
+        }
+
+        /* ── Scrollbar ── */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ── Chart ── */
+        .chart-container {
+            position: relative; width: 100%;
+            max-width: 800px; height: 350px; max-height: 400px;
+            margin: 0 auto;
+        }
+
+        /* ── Divider ── */
+        .divider { border: none; border-top: 1px solid var(--bd-subtle); margin: 14px 0; }
+
+        /* ── Fy input pair (select + converted text) ── */
+        .fy-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+        .fy-pair-col { display: flex; flex-direction: column; gap: 4px; }
+        .fy-select-ks  { border-color: var(--bd-accent) !important; }
+        .fy-select-aci { border-color: var(--bd-muted) !important; }
+        .fy-select-ks:focus  { box-shadow: 0 0 0 3px rgba(38,198,218,0.25) !important; }
+        .fy-select-aci:focus { box-shadow: 0 0 0 3px rgba(100,130,200,0.2) !important; }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .card { padding: 14px; }
+            .uc-category { padding: 8px; }
+        }
+
+        /* ── Additional Tailwind overrides for dynamic content ── */
+        .text-base { font-size: 0.9rem; }
+        [class*="text-gray-1"], [class*="text-gray-2"], [class*="text-gray-3"] { color: var(--tx-primary) !important; }
+        [class*="text-gray-4"], [class*="text-gray-5"] { color: var(--tx-secondary) !important; }
+        [class*="text-gray-6"], [class*="text-gray-7"] { color: var(--tx-muted) !important; }
+        [class*="bg-gray-8"], [class*="bg-gray-7"] { background: var(--bg-card) !important; }
+        [class*="bg-gray-9"] { background: var(--bg-inset) !important; }
+        [class*="text-cyan"] { color: var(--ac-main) !important; }
+        [class*="text-green"] { color: var(--val-pos) !important; }
+        [class*="border-gray"] { border-color: var(--bd-subtle) !important; }
+        [class*="border-cyan"] { border-color: var(--bd-accent) !important; }
+        /* Selection */
+        ::selection { background: var(--ac-main); color: #000; }
+
+        /* ── Dark/light adaptive for Tailwind classes we cannot remove ── */
+        /* These override Tailwind's hardcoded grays via CSS vars */
+        .bg-gray-700, .bg-gray-800 { background: var(--bg-card) !important; }
+        .bg-gray-900 { background: var(--bg-inset) !important; }
+        .text-gray-100, .text-gray-200, .text-gray-300 { color: var(--tx-primary) !important; }
+        .text-gray-400, .text-gray-500 { color: var(--tx-secondary) !important; }
+        .text-gray-600 { color: var(--tx-muted) !important; }
+        .border-gray-700 { border-color: var(--bd-subtle) !important; }
+        .text-cyan-400, .text-cyan-300 { color: var(--ac-main) !important; }
+        .text-green-400, .text-green-300 { color: var(--val-pos) !important; }
+        .border-cyan-700, .border-cyan-800 { border-color: var(--bd-accent) !important; }
+        .bg-gray-700 > *, .bg-gray-800 > * { color: inherit; }

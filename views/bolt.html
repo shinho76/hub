@@ -1,0 +1,20 @@
+<!-- 6. BOLT STRENGTH VIEW -->
+            <div id="bolt-view-view" class="view" style="display: none;">
+                <h2 class="text-3xl font-bold mb-2 text-cyan-400">6. High-Strength Bolt Design Strength</h2>
+                <p class="text-gray-400 mb-8 italic">Values based on AISC 360-16 Table J3.2 (Unit: kN, φ=0.75 applied). Red = Common in Korea.</p>
+                <div class="mb-10">
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button onclick="renderBoltTable('shear-n')" class="px-4 py-2 bg-gray-800 border border-gray-700 rounded hover:bg-cyan-900 transition text-xs uppercase tracking-wider text-gray-300">1. Shear (Threads Included)</button>
+                        <button onclick="renderBoltTable('shear-x')" class="px-4 py-2 bg-gray-800 border border-gray-700 rounded hover:bg-cyan-900 transition text-xs uppercase tracking-wider text-gray-300">2. Shear (Threads Excluded)</button>
+                        <button onclick="renderBoltTable('tension')" class="px-4 py-2 bg-gray-800 border border-gray-700 rounded hover:bg-cyan-900 transition text-xs uppercase tracking-wider text-gray-300">3. Tensile Strength</button>
+                    </div>
+                    <div id="bolt-table-container" class="overflow-x-auto bg-gray-900 p-4 rounded-lg border border-gray-800"></div>
+                </div>
+                <div id="bolt-calc-details" class="bg-gray-800 p-6 rounded-lg border border-cyan-900 hidden">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-4 border-b border-cyan-900 pb-2">Calculation Details (AISC Standard)</h3>
+                    <div id="bolt-calc-content" class="font-mono text-sm leading-relaxed text-gray-300"></div>
+                </div>
+            </div>
+
+            <!-- 7. WELDING STRENGTH VIEW -->
+            <div
